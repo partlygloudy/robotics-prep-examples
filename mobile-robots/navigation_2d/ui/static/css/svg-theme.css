@@ -1,0 +1,162 @@
+/* =============================================================================
+   SVG Theme Configuration
+
+   This file centralizes all SVG styling for the navigation visualization.
+   Modify the CSS custom properties below to change colors, stroke widths, etc.
+   ============================================================================= */
+
+:root {
+    /* -------------------------------------------------------------------------
+       Robot Styling
+       ------------------------------------------------------------------------- */
+    --robot-body-fill: #9fe8c9;
+    --robot-body-stroke: #004e0a;
+    --robot-body-stroke-width: 0.04px;
+    --robot-body-radius: 0.05px;
+
+    --robot-wheel-fill: #02cb26;
+    --robot-wheel-stroke: rgb(9, 78, 0);
+    --robot-wheel-stroke-width: 0.03px;
+    --robot-wheel-radius: 0.02px;
+
+    --robot-origin-stroke: #00490b;
+    --robot-origin-stroke-width: 0.02px;
+    /* -------------------------------------------------------------------------
+       Coordinate Frame (Axes)
+       ------------------------------------------------------------------------- */
+    --axis-x-stroke: rgba(231, 0, 0, 0.514);
+    --axis-y-stroke: rgba(0, 187, 0, 0.507);
+    --axis-origin-fill: black;
+    --axis-stroke-width: 0.15px;
+
+    /* -------------------------------------------------------------------------
+       Gridlines
+       ------------------------------------------------------------------------- */
+    --grid-stroke: rgba(0, 0, 0, 0.2);
+    --grid-stroke-width: 0.03px;
+
+    /* -------------------------------------------------------------------------
+       Path Visualization
+       ------------------------------------------------------------------------- */
+    --path-global-stroke: rgba(0, 129, 0, 0.5);
+    --path-global-stroke-width: 0.05px;
+
+    --goal-point-fill: rgba(247, 44, 44, 0.5);
+    --goal-point-stroke: rgba(226, 118, 118, 0.5);
+    --goal-point-stroke-width: 0.2px;
+
+    --path-lookahead-stroke: rgb(109, 184, 255);
+    --path-lookahead-stroke-width: 0.05px;
+
+    --path-history-stroke: rgba(7, 7, 255, 0.5);
+    --path-history-stroke-width: 0.05px;
+
+    /* -------------------------------------------------------------------------
+       Lookahead Point
+       ------------------------------------------------------------------------- */
+    --lookahead-point-fill: rgba(14, 41, 128, 0.5);
+    --lookahead-point-stroke: rgba(0, 102, 255, 0.5);
+    --lookahead-point-stroke-width: 0.2px;
+
+    /* -------------------------------------------------------------------------
+       Default Arrow Styling
+       ------------------------------------------------------------------------- */
+    --arrow-stroke: black;
+    --arrow-stroke-width: 0.05px;
+}
+
+
+/* =============================================================================
+   SVG Element Classes
+   ============================================================================= */
+
+/* --- Robot --- */
+
+.robot-body {
+    fill: var(--robot-body-fill);
+    stroke: var(--robot-body-stroke);
+    stroke-width: var(--robot-body-stroke-width);
+    rx: var(--robot-body-radius);
+}
+
+.robot-wheel {
+    fill: var(--robot-wheel-fill);
+    stroke: var(--robot-wheel-stroke);
+    stroke-width: var(--robot-wheel-stroke-width);
+    rx: var(--robot-wheel-radius);
+}
+
+.robot-origin-arrow line,
+.robot-origin-arrow polyline {
+    stroke: var(--robot-origin-stroke);
+    stroke-width: var(--robot-origin-stroke-width);
+}
+
+/* --- Coordinate Frame --- */
+
+.axis-x line,
+.axis-x polyline {
+    stroke: var(--axis-x-stroke);
+    stroke-width: var(--axis-stroke-width);
+}
+
+.axis-y line,
+.axis-y polyline {
+    stroke: var(--axis-y-stroke);
+    stroke-width: var(--axis-stroke-width);
+}
+
+.axis-origin {
+    fill: var(--axis-origin-fill);
+}
+
+/* --- Gridlines --- */
+
+.gridline {
+    stroke: var(--grid-stroke);
+    stroke-width: var(--grid-stroke-width);
+}
+
+/* --- Paths --- */
+
+.path-global {
+    fill: none;
+    stroke: var(--path-global-stroke);
+    stroke-width: var(--path-global-stroke-width);
+}
+
+.path-lookahead {
+    fill: none;
+    stroke: var(--path-lookahead-stroke);
+    stroke-width: var(--path-lookahead-stroke-width);
+}
+
+.path-history {
+    fill: none;
+    stroke: var(--path-history-stroke);
+    stroke-width: var(--path-history-stroke-width);
+}
+
+/* --- Goal Point --- */
+.goal-point {
+    fill: var(--goal-point-fill);
+    stroke: var(--goal-point-stroke);
+    stroke-width: var(--goal-point-stroke-width);
+}
+
+/* --- Lookahead Point --- */
+
+.lookahead-point {
+    fill: var(--lookahead-point-fill);
+    stroke: var(--lookahead-point-stroke);
+    stroke-width: var(--lookahead-point-stroke-width);
+}
+
+/* --- Default Arrow --- */
+
+.arrow line,
+.arrow polyline {
+    stroke: var(--arrow-stroke);
+    stroke-width: var(--arrow-stroke-width);
+    fill: none;
+}

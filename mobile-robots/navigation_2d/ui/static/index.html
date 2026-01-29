@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Page title, text displayed in browser tab-->
+    <title>Demo - Robotics Prep</title>
+
+    <!-- Metadata-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Simulation dashboard for 2D robot navigation algorithms.">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Demo - Robotics Prep">
+    <meta property="og:url" content="https://demo.roboticsprep.com/navigation-2d/">
+    <meta property="og:description"
+        content="Simulation dashboard for 2D robot navigation algorithms.">
+    <meta property="og:image" content="https://demo.roboticsprep.com/img/card-img-nav-2d.png">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="static/img/favicon.ico">
+
+    <!-- JQuery (loaded from Google hosted libraries) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
+    <!-- Custom Javascript, implements event handlers, animation, etc. -->
+    <script type="module" src="static/js/script.js"></script>
+
+    <!-- Import font from Google Fonts -->
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Stack+Sans+Headline:wght@200..700&display=swap" rel="stylesheet"> -->
+
+    <!-- CSS stylesheets -->
+    <link rel="stylesheet" type="text/css" href="static/css/style.css">
+    <link rel="stylesheet" type="text/css" href="static/css/svg-theme.css">
+
+</head>
+<body>
+
+    <!-- Main page content wrapper -->
+    <div id="content">
+
+        <!-- Container for base map image and svg overlay -->
+        <div id="panel-map">
+
+            <!-- Map header bar -->
+            <div id="map-header-bar">
+                <h1 id="map-title">World Map / Occupancy Grid</h1>
+            </div>
+
+            <!-- Wrapper for image and overlay -->
+            <div id="map-padding">
+
+                <div id="map-wrapper">
+
+                    <!-- Base map image - displays the robot's occupancy grid -->
+                    <img id="map-image" alt="Occupancy Grid Map">
+
+                    <!-- SVG overlay for drawing robot, paths, etc. -->
+                    <!-- Populated through JS -->
+                    <svg id="map-overlay" xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- Wrapper group for world coordinates -->
+                        <g id="world-group">
+
+                            <!-- Overlay content drawn here -->
+
+                        </g>
+
+                    </svg>
+
+                    <!-- Home button to reset zoom -->
+                    <button id="zoom-home-btn" title="Reset zoom">&#8962;</button>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+        <!-- Panel containing detailed info on robot and simulation state -->
+        <div id="panel-info">
+
+            <!-- Info panel section for displaying simulation status -->
+            <div class="info-section">
+                
+                <h2 class="info-section-header">Simulation Status</h2>
+                    
+                <div class="info-row">
+                    <div class="info-label">Simulation Time:</div>
+                    <div id="sim-time" class="info-value">0.0 s</div>
+                </div>
+                
+            </div>
+
+            <!-- Info panel section for displaying robot status -->
+            <div class="info-section">
+                
+                <h2 class="info-section-header">Robot Status</h2>
+
+                <div class="info-row">
+                    <div class="info-label">Estimated Pose:</div>
+                    <div id="est-pose" class="info-value">
+                        <span>⟨</span>
+                        <span class="info-value-pose-segment" id="est-pose-x">0.0</span>,
+                        <span class="info-value-pose-segment" id="est-pose-y">0.0</span>,
+                        <span class="info-value-pose-segment" id="est-pose-theta">0.0</span>
+                        <span>⟩</span>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Target Position:</div>
+                    <div id="target-position" class="info-value">
+                        <span>⟨</span>
+                        <span class="info-value-pose-segment" id="target-pos-x">0.0</span>,
+                        <span class="info-value-pose-segment" id="target-pos-y">0.0</span>
+                        <span>⟩</span>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">At Goal?:</div>
+                    <div id="at-goal" class="info-value">No</div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Velocity Cmd:</div>
+                    <div id="cmd-vel" class="info-value">0.0</div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Steering Cmd:</div>
+                    <div id="cmd-steering" class="info-value">0.0</div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+</body>
+</html>

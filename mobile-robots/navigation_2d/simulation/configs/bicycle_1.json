@@ -1,0 +1,34 @@
+{
+    "name": "Bicycle Robot",
+    "robot_type": "bicycle",
+    "robot_radius": 0.5,
+    "planning_safety_margin": 0.1,
+    "wheelbase": 0.5,
+    "max_steering_angle": 1.0,
+    "max_velocity": 3.0,
+    "max_velocity_accel": 1.0,
+    "max_steering_angle_rate": 3.1416,
+    "max_lateral_accel": 0.25,
+    "global_planner_config": {
+        "map_source":"file",
+        "map_filepath": "/home/jake/Documents/Repos/robotics-prep-examples/mobile-robots/tests/data/sample_map_2.png",
+        "map_resolution": 0.1,
+        "map_origin": {
+            "x": -3.5,
+            "y": -3.5
+        },
+        "algorithm":"a_star_with_penalty"
+    },  
+    "controller_config": {
+        "algorithm": "pure_pursuit",
+        "ld_min": 0.5,
+        "ld_max": 3.0,
+        "kv": 1.0,
+        "goal_tolerance": 0.1
+    },
+    "init_pose": {
+        "x": 2.0,
+        "y": 1.0,
+        "theta": 1.345
+    }
+}
